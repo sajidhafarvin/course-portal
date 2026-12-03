@@ -16,7 +16,7 @@ class RegistrationController extends Controller
                 Rule::unique('registrations', 'email')->where('course_id', $course->id)],
             'phone' => 'required|string|max:20',
         ], [
-            'email.unique' => 'Indha email already indha course-ku register aayiduchu.',
+            'email.unique' => 'This email is already registered for this course.',
         ]);
 
         $course->registrations()->create($data);
